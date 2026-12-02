@@ -598,7 +598,7 @@ input {
   position: absolute;
   top: 18mm;
   right: 8mm;
-  width: 40mm;
+  width: 35mm;
   height: 260mm;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -633,10 +633,13 @@ input {
   align-items: stretch;
   justify-content: flex-start;
   gap: 1mm;
+  /* 책등이 좁아 좌우 여백은 최소로 — 관리번호·생산연도가 잘리지 않게 */
+  padding-left: 0.6mm;
+  padding-right: 0.6mm;
 }
 
 .spine-mini-title {
-  font-size: 3.4mm;
+  font-size: 3.1mm;
   line-height: 1.1;
   text-align: center;
   font-family: var(--editor-font);
@@ -724,7 +727,7 @@ input {
   width: 100%;
   flex: 1 1 auto;
   min-height: 0;
-  font-size: 18px;
+  font-size: 14px;
   text-align: center;
   line-height: 1.25;
   margin-top: 0;
@@ -735,7 +738,9 @@ input {
   height: 100%;
   padding: 2mm 1.5mm;
   writing-mode: vertical-rl;
-  text-orientation: mixed;
+  /* mixed 로 두면 (2) 같은 숫자·괄호가 옆으로 누워 찍힙니다.
+     upright 는 글자마다 똑바로 세워 쌓아 줍니다. */
+  text-orientation: upright;
   font-size: 34px;
   line-height: 1.18;
   letter-spacing: 0.12em;
@@ -747,7 +752,7 @@ input {
   height: 100%;
   padding: 2mm 1.5mm;
   writing-mode: vertical-rl;
-  text-orientation: mixed;
+  text-orientation: upright;
   font-size: 19px;
   line-height: 1.3;
   text-align: center;

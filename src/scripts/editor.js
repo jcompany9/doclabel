@@ -62,6 +62,10 @@ if (printSheet && fields.length) {
     if (field.classList.contains("split-year-input")) {
       return { fontFamily: "'Pretendard', sans-serif", fontWeight: "500", fontSize: "40", letterSpacing: "10" };
     }
+    if (field.classList.contains("spine-detail-input")) {
+      // 책등 칸은 폭이 14mm 남짓이라 18px 로는 "2026(하)" 조차 안 들어갑니다
+      return { fontFamily: "'Pretendard', sans-serif", fontWeight: "500", fontSize: "14", letterSpacing: "0" };
+    }
     if (field.classList.contains("spine-title-input")) {
       return { fontFamily: "'Pretendard', sans-serif", fontWeight: "500", fontSize: "34", letterSpacing: "4" };
     }
