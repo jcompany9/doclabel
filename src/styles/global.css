@@ -543,7 +543,7 @@ input {
 
 .top-title-box {
   left: 2mm;
-  top: 4mm;
+  top: 18mm;
   width: 152mm;
   height: 30mm;
 }
@@ -561,42 +561,42 @@ input {
 
 .top-year-box {
   left: 40mm;
-  top: 56mm;
+  top: 70mm;
   width: 76mm;
   height: 24mm;
 }
 
 .project-box {
   left: 26mm;
-  top: 94mm;
+  top: 108mm;
   width: 106mm;
   height: 26mm;
 }
 
 .main-title-box {
   left: 2mm;
-  top: 146mm;
+  top: 160mm;
   width: 152mm;
   height: 30mm;
 }
 
 .year-range-box {
   left: 42mm;
-  top: 188mm;
+  top: 202mm;
   width: 74mm;
   height: 22mm;
 }
 
 .company-box {
   left: 26mm;
-  top: 218mm;
+  top: 232mm;
   width: 106mm;
   height: 24mm;
 }
 
 .spine-columns {
   position: absolute;
-  top: 4mm;
+  top: 18mm;
   right: 8mm;
   width: 40mm;
   height: 260mm;
@@ -607,7 +607,8 @@ input {
 
 .spine-column {
   display: grid;
-  grid-template-rows: 12mm 18mm 12mm 18mm 12mm 112mm 12mm 52mm;
+  /* 합 260mm = .spine-columns 높이. 마지막 칸은 남는 높이를 그대로 씁니다 */
+  grid-template-rows: repeat(4, 15mm) 12mm 112mm 12mm 64mm;
   border: 0.55mm solid var(--line-strong);
   background: #fff;
 }
@@ -640,6 +641,13 @@ input {
   text-align: center;
   font-family: var(--editor-font);
   flex: 0 0 auto;
+}
+
+/* 제목·부서명은 입력칸이 셀 전체를 덮도록 하고, 여백은 칸 안쪽에 둡니다.
+   칸 바깥에 여백을 두면 클릭 영역과 선택 표시가 셀보다 작아 보입니다. */
+.spine-large-box,
+.spine-bottom-box {
+  padding: 0;
 }
 
 .blank-box {
@@ -725,6 +733,7 @@ input {
 .spine-title-input {
   width: 100%;
   height: 100%;
+  padding: 2mm 1.5mm;
   writing-mode: vertical-rl;
   text-orientation: mixed;
   font-size: 34px;
@@ -736,6 +745,7 @@ input {
 .spine-bottom-input {
   width: 100%;
   height: 100%;
+  padding: 2mm 1.5mm;
   writing-mode: vertical-rl;
   text-orientation: mixed;
   font-size: 19px;
@@ -770,14 +780,14 @@ input {
 }
 
 .guide-left-spine {
-  top: 2mm;
+  top: 16mm;
   left: 158mm;
   height: 264mm;
   border-left-width: 0.2mm;
 }
 
 .guide-right-spine {
-  top: 2mm;
+  top: 16mm;
   left: 200mm;
   height: 264mm;
   border-left-width: 0.2mm;
@@ -785,21 +795,21 @@ input {
 
 .guide-top-main {
   left: 2mm;
-  top: 46mm;
+  top: 60mm;
   width: 152mm;
   border-top-width: 0.2mm;
 }
 
 .guide-mid-main {
   left: 2mm;
-  top: 180mm;
+  top: 194mm;
   width: 152mm;
   border-top-width: 0.2mm;
 }
 
 .guide-bottom-main {
   left: 26mm;
-  top: 214mm;
+  top: 228mm;
   width: 106mm;
   border-top-width: 0.2mm;
 }
@@ -824,21 +834,21 @@ input {
 
 .paper[data-template="single"] .top-title-box {
   left: 34mm;
-  top: 18mm;
+  top: 32mm;
   width: 154mm;
   height: 30mm;
 }
 
 .paper[data-template="single"] .top-year-box {
   left: 74mm;
-  top: 118mm;
+  top: 132mm;
   width: 76mm;
   height: 24mm;
 }
 
 .paper[data-template="single"] .project-box {
   left: 60mm;
-  top: 214mm;
+  top: 228mm;
   width: 106mm;
   height: 24mm;
 }

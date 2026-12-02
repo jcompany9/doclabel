@@ -48,9 +48,8 @@ const H = Math.round(PAPER_H * SCALE);
 // 같은 출처(iframe)라 내부 문서에 스타일을 주입해 화면 크롬을 걷어내고 용지만 남깁니다.
 const wrapperHtml = `<!doctype html><meta charset="utf-8">
 <style>
-  html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:#fff}
-  iframe{border:0;width:${PAPER_W}px;height:${PAPER_H}px;
-         transform:scale(${SCALE});transform-origin:top left;display:block}
+  html,body{margin:0;width:${PAPER_W}px;height:${PAPER_H}px;overflow:hidden;background:#fff}
+  iframe{border:0;width:${PAPER_W}px;height:${PAPER_H}px;display:block}
 </style>
 <iframe id="f"></iframe>
 <script>
@@ -88,7 +87,9 @@ try {
       "--headless=new",
       "--disable-gpu",
       "--hide-scrollbars",
-      `--window-size=${W},${H}`,
+      `--window-size=${PAPER_W},${PAPER_H}`,
+      // 용지 크기로 그린 뒤 저장할 때 축소 — CSS 로 줄이면 아래쪽이 잘립니다
+      `--force-device-scale-factor=${SCALE}`,
       "--virtual-time-budget=6000",
       `--screenshot=${file}`,
       `${BASE}/__thumb.html?p=${encodeURIComponent(target)}`,
